@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#090d16">
+<title>Galpão Pro 3D | JR Serralheria & Mecânica Industrial</title>
+<style>
+  :root {
+    --bg: #090d16; --card: #131b2e; --input-bg: #0b1120; --border: #26334d;
+    --primary: #e11d2e; --accent: #f59e0b; --cyan: #38bdf8; --success: #10b981;
+    --text: #f8fafc; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+  html, body { width: 100%; min-height: 100dvh; background: var(--bg); color: var(--text); overflow-x: hidden; }
+  body { padding: 10px; padding-bottom: 88px; }
+  .app-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: linear-gradient(135deg, #161f35 0%, #0d1322 100%); border: 1px solid var(--border); border-bottom: 3px solid var(--primary); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; gap: 10px; }
+  .brand-box { display: flex; align-items: center; gap: 10px; }
+  .logo-slot { width: 58px; height: 58px; border-radius: 12px; background: #0b1120; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; flex-shrink: 0; }
+  .logo-slot img, .logo-slot svg { width: 100%; height: 100%; object-fit: contain; }
+  .brand-title { font-size: 1.05rem; font-weight: 900; color: var(--accent); }
+  .brand-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+  .header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .btn { background: var(--primary); color: #fff; border: none; padding: 8px 11px; border-radius: 9px; font-weight: 800; font-size: 0.78rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .btn-accent { background: var(--accent); color: #090d16; }
+  .btn-success { background: var(--success); color: #06130d; }
+  .btn-cyan { background: var(--cyan); color: #06131d; }
+  .btn-sec { background: var(--input-bg); color: var(--text); border: 1px solid var(--border); }
+  .btn.active { background: var(--accent); color: #090d16; border-color: var(--accent); }
+  .layout-tablet { display: grid; grid-template-columns: 340px 1fr; gap: 12px; align-items: start; }
+  @media (max-width: 980px) { .layout-tablet { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .card-title { font-size: 0.82rem; font-weight: 800; color: var(--cyan); margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px solid var(--border); text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .field { margin-bottom: 8px; }
+  .field label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 3px; font-weight: 700; }
+  .field input, .field select, .field textarea { width: 100%; height: 38px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 9px; color: var(--text); padding: 0 9px; font-size: 0.88rem; font-weight: 700; }
+  .field textarea { height: 54px; padding: 8px 9px; font-weight: 500; resize: vertical; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 12px; padding: 9px; text-align: center; }
+  .kpi span { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; display: block; }
+  .kpi strong { font-size: 1.08rem; color: var(--accent); display: block; margin-top: 2px; }
+  .tabs-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tab-btn { background: var(--input-bg); color: var(--muted); border: 1px solid var(--border); padding: 9px 10px; border-radius: 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer; flex: 1; min-width: 115px; text-align: center; }
+  .tab-btn.active { background: var(--accent); color: #090d16; border-color: var(--accent); }
+  .vp-wrap { position: relative; background: #060a12; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+  .vp-wrap.fullscreen-vp { position: fixed !important; inset: 0 !important; z-index: 9999 !important; border-radius: 0 !important; margin: 0 !important; width: 100vw !important; height: 100dvh !important; }
+  .vp-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; padding: 7px 9px; background: #0b1120; border-bottom: 1px solid var(--border); }
+  .vp-title { font-size: 0.76rem; font-weight: 900; color: var(--cyan); }
+  .vp-tools { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .vp-tools select { height: 30px; background: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 0 6px; font-size: 0.74rem; font-weight: 700; }
+  .vp-stage { position: relative; width: 100%; height: 420px; background: radial-gradient(circle at 50% 35%, #162238 0%, #090d16 72%, #05080f 100%); touch-action: none; }
+  .vp-wrap.fullscreen-vp .vp-stage { height: calc(100dvh - 54px); }
+  .vp-stage.small { height: 300px; }
+  .vp-stage canvas.gl-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+  .vp-stage canvas.draw-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; pointer-events: none; z-index: 5; }
+  .vp-stage.pen-active canvas.draw-canvas { pointer-events: auto; cursor: crosshair; }
+  .vp-hint { position: absolute; left: 8px; bottom: 8px; background: rgba(9,13,22,0.84); border: 1px solid var(--border); color: #e2e8f0; font-size: 0.7rem; padding: 4px 8px; border-radius: 6px; pointer-events: none; z-index: 6; }
+  .pen-bar { display: none; flex-wrap: wrap; gap: 6px; padding: 6px 9px; background: #131b2e; border-bottom: 1px solid var(--border); align-items: center; }
+  .pen-bar.show { display: flex; }
+
+  .angle-bar { display: none; flex-wrap: wrap; gap: 6px; padding: 6px 9px; background: #0e1628; border-bottom: 1px solid var(--border); align-items: center; font-size: 0.72rem; color: var(--muted); }
+  .angle-bar.show { display: flex; }
+  .angle-bar label { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--text); }
+  .angle-bar input[type="number"] { width: 64px; height: 28px; background: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0 6px; font-size: 0.75rem; font-weight: 700; }
+  .angle-bar input[type="range"] { width: 86px; }
+
+  .dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 820px) { .dual-grid { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--input-bg); color: var(--cyan); font-size: 0.7rem; text-transform: uppercase; }
+  .tag-corte { background: rgba(16,185,129,0.16); color: var(--success); padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+  .tag-qtd { background: rgba(245,158,11,0.18); color: var(--accent); padding: 2px 7px; border-radius: 6px; font-weight: 800; }
+  .step-card { background: var(--input-bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .saved-list { display: flex; flex-direction: column; gap: 7px; }
+  .saved-item { background: var(--input-bg); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .btn-del { background: rgba(239,68,68,0.2); color: #fca5a5; border: none; border-radius: 6px; padding: 4px 8px; font-weight: 800; cursor: pointer; }
+  .toast-msg { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); background: var(--success); color: #06130d; padding: 9px 16px; border-radius: 999px; font-weight: 900; font-size: 0.82rem; z-index: 20000; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .toast-msg.show { opacity: 1; }
+  .fab-bar { position: fixed; right: 12px; bottom: 12px; z-index: 999; display: flex; gap: 8px; }
+  .fab-btn { background: var(--accent); color: #090d16; border: none; border-radius: 999px; padding: 11px 15px; font-weight: 900; font-size: 0.8rem; box-shadow: 0 8px 24px rgba(0,0,0,0.45); cursor: pointer; }
+  .fab-btn.red { background: var(--primary); color: #fff; }
+  .modal-pdf { display: none; position: fixed; inset: 0; z-index: 15000; background: rgba(5,8,15,0.92); padding: 14px; overflow: auto; }
+  .modal-pdf.open { display: block; }
+  .modal-box { max-width: 960px; margin: 0 auto; background: #fff; color: #111; border-radius: 12px; padding: 18px; }
+  .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-bottom: 2px solid #111; padding-bottom: 10px; margin-bottom: 12px; }
+  .modal-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+  .modal-imgs img, .modal-box > img { width: 100%; border: 1px solid #999; border-radius: 6px; background: #090d16; }
+  @media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    html, body { background: #fff !important; color: #111 !important; height: auto !important; overflow: visible !important; padding: 0 !important; }
+    body > *:not(.modal-pdf) { display: none !important; }
+    .modal-pdf, .modal-pdf.open {
+      display: block !important;
+      position: static !important;
+      inset: auto !important;
+      width: 100% !important;
+      height: auto !important;
+      overflow: visible !important;
+      background: #fff !important;
+      padding: 0 !important;
+    }
+    .modal-box {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+      color: #111 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    .modal-imgs img, .modal-box > img {
+      max-height: 280px !important;
+      width: 100% !important;
+      object-fit: contain !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table, tr, .modal-top { break-inside: avoid; page-break-inside: avoid; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="brand-box">
+    <div class="logo-slot" onclick="document.getElementById('logoInput').click()" title="Logo JR">
+      <svg id="defaultLogoSvg" viewBox="0 0 100 100">
+        <polygon points="50,6 90,28 90,72 50,94 10,72 10,28" fill="#0f172a" stroke="#e11d2e" stroke-width="5"/>
+        <text x="50" y="58" font-family="Arial Black, sans-serif" font-size="34" font-weight="900" fill="#f59e0b" text-anchor="middle">JR</text>
+        <text x="50" y="75" font-family="Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#f8fafc" text-anchor="middle">SERRALHERIA</text>
+      </svg>
+      <img id="logoImg" style="display:none;" alt="Logo JR">
+    </div>
+    <input type="file" id="logoInput" accept="image/*" style="display:none;" onchange="carregarLogo(event)">
+    <div>
+      <div class="brand-title" id="displayEmpresa">JR SERRALHERIA &amp; MECÂNICA INDUSTRIAL</div>
+      <div class="brand-sub" id="displayContato">Resp.: Jéferson • Tel: 051-995283930</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-accent" onclick="salvarProjeto()">💾 Salvar</button>
+    <button class="btn btn-cyan" onclick="abrirPDFFabricacao()">📄 PDF Fabricação</button>
+    <button class="btn btn-success" onclick="exportarJSON()">📤 Backup</button>
+    <button class="btn btn-sec" onclick="telaCheiaApp()">⛶ App Cheio</button>
+  </div>
+</div>
+
+<div class="toast-msg" id="toastMsg"></div>
+
+<div class="layout-tablet">
+  <div>
+    <div class="card">
+      <div class="card-title">Empresa &amp; Cliente</div>
+      <div class="field"><label>Empresa</label><input id="empNome" value="JR Serralheria & Mecânica Industrial"></div>
+      <div class="grid-2">
+        <div class="field"><label>Responsável</label><input id="empResp" value="Jéferson"></div>
+        <div class="field"><label>Telefone</label><input id="empFone" value="051-995283930"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Cliente</label><input id="cliNome" placeholder="Nome do cliente"></div>
+        <div class="field"><label>Local da Obra</label><input id="obraLocal" placeholder="Cidade / Bairro"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Medidas &amp; Travamentos <button type="button" class="btn btn-sec" style="padding:4px 8px;font-size:0.72rem;" onclick="resetarMedidasBase()">↺ Padrão</button></div>
+      <div class="grid-2">
+        <div class="field"><label>Largura / Vão (m)</label><input type="number" id="largura" value="7" min="3" max="40" step="0.5"></div>
+        <div class="field"><label>Comprimento (m)</label><input type="number" id="comprimento" value="12" min="4" max="120" step="1"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Pé-Direito (m)</label><input type="number" id="peDireito" value="4.5" min="2.5" max="14" step="0.5"></div>
+        <div class="field"><label>Inclinação (%)</label><input type="number" id="inclinacao" value="18" min="5" max="40" step="1"></div>
+        <div class="field"><label>Beiral (m)</label><input type="number" id="beiral" value="0.5" min="0" max="4" step="0.1"></div>
+        <div class="field"><label>Modo Beiral</label><select id="modoBeiral"><option value="igual" selected>Igual (Lat. + Oitão)</option><option value="zero">Zerado (0 m)</option><option value="soLat">Só Laterais</option></select></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Vão Tesouras (m)</label><input type="number" id="vaoTesoura" value="4" min="2.5" max="7" step="0.5"></div>
+        <div class="field"><label>Espaç. Terças (m)</label><input type="number" id="espTerca" value="1.2" min="0.8" max="2.2" step="0.1"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Barras Diagonais / Tesoura</label><input type="number" id="qtdTravasTesoura" value="7" min="1" max="24" step="1"></div>
+        <div class="field"><label>Padrão Treliça (M / W)</label><select id="padraoTruss"><option value="W" selected>W (Vale no banzo)</option><option value="M">M (Pico na cumeeira)</option></select></div>
+        <div class="field"><label>Longarinas / Linha</label><input type="number" id="qtdLongarinas" value="3" min="1" max="6" step="1"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Tesoura Ponta Esq. (m)</label><input type="number" id="tesouraPontaEsq" value="0.2" min="0" max="5" step="0.05"></div>
+        <div class="field"><label>Tesoura Meio / Cum. (m)</label><input type="number" id="tesouraMeio" value="1.2" min="0" max="8" step="0.05"></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Tesoura Ponta Dir. (m)</label><input type="number" id="tesouraPontaDir" value="0.2" min="0" max="5" step="0.05"></div>
+        <div class="field"><label>Modo Tesoura</label><select id="modoTesoura"><option value="custom" selected>Livre (Pontas + Meio)</option><option value="zero">Zerada (0 m)</option><option value="incl">Pela Inclinação (%)</option></select>
+      </div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Tipo de Cobertura</label><select id="tipoCobertura"><option value="duas" selected>Duas Águas</option><option value="uma">Uma Água</option><option value="meia">Meia Água</option></select></div>
+        <div class="field"><label>Folga Banzo Sup. (m)</label><input type="number" id="folgaBanzoSup" value="0.20" min="0" max="2" step="0.05"></div>
+      <div class="grid-2">
+        <div class="field"><label>Peso Barra 6m (kg)</label><input type="number" id="pesoBarra" value="38" min="10" max="200" step="1"></div>
+        <div class="field"><label>Mão de Obra / m² (R$)</label><input type="number" id="valorM2" value="140" min="0" max="2000" step="5"></div>
+      </div>
+      <div class="field">
+        <label>Etapa de Montagem (0 a 5)</label>
+        <input type="range" id="etapaRange" min="0" max="5" value="5">
+      </div>
+      <div class="field"><label>Observações</label><textarea id="obsObra" placeholder="Portão, chumbadores, reforços..."></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Projetos Salvos <button type="button" class="btn-del" onclick="excluirTodosProjetos()" title="Excluir todos os projetos salvos">🗑 Excluir todos</button></div>
+      <div class="saved-list" id="listaProjetos"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="kpi-row" id="kpiRow"></div>
+
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="trocarAba('3d', this)">🧊 Desenhos 3D</button>
+      <button class="tab-btn" onclick="trocarAba('materiais', this)">📦 Lista Completa</button>
+      <button class="tab-btn" onclick="trocarAba('cortes', this)">✂️ Corte &amp; Fabricação</button>
+      <button class="tab-btn" onclick="trocarAba('montagem', this)">🏗️ Montagem</button>
+    </div>
+
+    <div id="tab-3d" class="panel">
+      <div class="card">
+        <div class="vp-wrap" id="wrap-galpao">
+          <div class="vp-bar">
+            <span class="vp-title">1. GALPÃO COMPLETO 3D</span>
+            <div class="vp-tools">
+              <select id="lock-galpao" onchange="setLock('galpao', this.value)">
+                <option value="free">Livre 360°</option>
+                <option value="customDeg">Livre + Graus</option>
+                <option value="deg90">Passo 90°</option>
+                <option value="deg180">Passo 180°</option>
+                <option value="deg270">Passo 270°</option>
+                <option value="yaw">Só Esq/Dir</option>
+                <option value="pitch">Só Cima/Baixo</option>
+                <option value="locked">Travado</option>
+              </select>
+              <button class="btn btn-sec" onclick="zoomVP('galpao', 0.82)">+</button>
+              <button class="btn btn-sec" onclick="zoomVP('galpao', 1.22)">−</button>
+              <button class="btn btn-sec" onclick="resetVP('galpao')">↺</button><button class="btn btn-sec" onclick="inverterSentido('galpao')" title="Inverter sentido do giro">⇄</button><button class="btn btn-sec" id="btnAng-galpao" onclick="toggleAngleBar('galpao')" title="Configurar graus e limites">°</button>
+              <button class="btn btn-sec active" id="btnMedidas-galpao" onclick="toggleMedidas()">📏</button>
+              <button class="btn btn-sec active" id="btnTelha-galpao" onclick="toggleTelha()">🏠</button>
+              <button class="btn btn-sec" id="btnPen-galpao" onclick="togglePen('galpao')">✏️</button>
+              <button class="btn btn-success" onclick="baixarPNG('galpao')">⬇ PNG</button>
+              <button class="btn btn-cyan" onclick="toggleFS('wrap-galpao')">⛶</button>
+            </div>
+          </div>
+          <div class="angle-bar" id="anglebar-galpao"><label>Yaw° <input type="number" id="yawNum-galpao" value="-39" step="1" onchange="setYawDeg('galpao', this.value)"></label><input type="range" id="yawRange-galpao" min="-360" max="360" value="-39" oninput="setYawDeg('galpao', this.value)"><label>Pitch° <input type="number" id="pitchNum-galpao" value="21" step="1" onchange="setPitchDeg('galpao', this.value)"></label><input type="range" id="pitchRange-galpao" min="-360" max="360" value="21" oninput="setPitchDeg('galpao', this.value)"><label>Passo° <input type="number" id="step-galpao" value="15" min="0" max="360" step="1" onchange="setAngleConfig('galpao')"></label><label>Min° <input type="number" id="yawMin-galpao" value="-3600" step="15" onchange="setAngleConfig('galpao')"></label><label>Max° <input type="number" id="yawMax-galpao" value="3600" step="15" onchange="setAngleConfig('galpao')"></label><button class="btn btn-sec" onclick="unlockAllAngles('galpao')">∞ Livre</button></div>
+          <div class="pen-bar" id="penbar-galpao">
+            <input type="color" id="color-galpao" value="#f59e0b">
+            <input type="range" id="size-galpao" min="1" max="10" value="3">
+            <button class="btn btn-sec" onclick="addNota('galpao')">📝 Texto</button>
+            <button class="btn btn-sec" onclick="undoPen('galpao')">↩</button>
+            <button class="btn btn-success" onclick="savePen('galpao')">💾</button>
+            <button class="btn" onclick="clearPen('galpao')">🗑</button>
+          </div>
+          <div class="vp-stage" id="stage-galpao">
+            <canvas class="gl-canvas" id="gl-galpao"></canvas>
+            <canvas class="draw-canvas" id="draw-galpao"></canvas>
+            <div class="vp-hint" id="hint-galpao">Livre 360° • 2 dedos: zoom</div>
+          </div>
+        </div>
+
+        <div class="dual-grid">
+          <div class="vp-wrap" id="wrap-tesoura">
+            <div class="vp-bar">
+              <span class="vp-title">2. TESOURA 3D</span>
+              <div class="vp-tools">
+                <select id="lock-tesoura" onchange="setLock('tesoura', this.value)">
+                  <option value="free">Livre 360°</option>
+                  <option value="yaw">Só Esq/Dir</option>
+                  <option value="pitch">Só Cima/Baixo</option>
+                  <option value="locked">Travado</option>
+                </select>
+                <button class="btn btn-sec" onclick="zoomVP('tesoura', 0.82)">+</button>
+                <button class="btn btn-sec" onclick="zoomVP('tesoura', 1.22)">−</button>
+                <button class="btn btn-sec" onclick="resetVP('tesoura')">↺</button><button class="btn btn-sec" onclick="inverterSentido('tesoura')" title="Inverter sentido do giro">⇄</button><button class="btn btn-sec" id="btnAng-tesoura" onclick="toggleAngleBar('tesoura')" title="Configurar graus e limites">°</button>
+                <button class="btn btn-sec" id="btnPen-tesoura" onclick="togglePen('tesoura')">✏️</button>
+                <button class="btn btn-success" onclick="baixarPNG('tesoura')">⬇</button>
+                <button class="btn btn-cyan" onclick="toggleFS('wrap-tesoura')">⛶</button>
+              </div>
+            </div>
+            <div class="angle-bar" id="anglebar-tesoura"><label>Yaw° <input type="number" id="yawNum-tesoura" value="5" step="1" onchange="setYawDeg('tesoura', this.value)"></label><input type="range" id="yawRange-tesoura" min="-360" max="360" value="5" oninput="setYawDeg('tesoura', this.value)"><label>Pitch° <input type="number" id="pitchNum-tesoura" value="8" step="1" onchange="setPitchDeg('tesoura', this.value)"></label><input type="range" id="pitchRange-tesoura" min="-360" max="360" value="8" oninput="setPitchDeg('tesoura', this.value)"><label>Passo° <input type="number" id="step-tesoura" value="15" min="0" max="360" step="1" onchange="setAngleConfig('tesoura')"></label><label>Min° <input type="number" id="yawMin-tesoura" value="-3600" step="15" onchange="setAngleConfig('tesoura')"></label><label>Max° <input type="number" id="yawMax-tesoura" value="3600" step="15" onchange="setAngleConfig('tesoura')"></label><button class="btn btn-sec" onclick="unlockAllAngles('tesoura')">∞ Livre</button></div>
+          <div class="pen-bar" id="penbar-tesoura">
+              <input type="color" id="color-tesoura" value="#f59e0b">
+              <input type="range" id="size-tesoura" min="1" max="10" value="3">
+              <button class="btn btn-sec" onclick="addNota('tesoura')">📝</button>
+              <button class="btn btn-sec" onclick="undoPen('tesoura')">↩</button>
+              <button class="btn btn-success" onclick="savePen('tesoura')">💾</button>
+              <button class="btn" onclick="clearPen('tesoura')">🗑</button>
+            </div>
+            <div class="vp-stage small" id="stage-tesoura">
+              <canvas class="gl-canvas" id="gl-tesoura"></canvas>
+              <canvas class="draw-canvas" id="draw-tesoura"></canvas>
+              <div class="vp-hint" id="hint-tesoura">Livre 360° • 2 dedos: zoom</div>
+            </div>
+          </div>
+
+          <div class="vp-wrap" id="wrap-sapata">
+            <div class="vp-bar">
+              <span class="vp-title">3. SAPATA + PILAR 3D</span>
+              <div class="vp-tools">
+                <select id="lock-sapata" onchange="setLock('sapata', this.value)">
+                  <option value="free">Livre 360°</option>
+                  <option value="yaw">Só Esq/Dir</option>
+                  <option value="pitch">Só Cima/Baixo</option>
+                  <option value="locked">Travado</option>
+                </select>
+                <button class="btn btn-sec" onclick="zoomVP('sapata', 0.82)">+</button>
+                <button class="btn btn-sec" onclick="zoomVP('sapata', 1.22)">−</button>
+                <button class="btn btn-sec" onclick="resetVP('sapata')">↺</button><button class="btn btn-sec" onclick="inverterSentido('sapata')" title="Inverter sentido do giro">⇄</button><button class="btn btn-sec" id="btnAng-sapata" onclick="toggleAngleBar('sapata')" title="Configurar graus e limites">°</button>
+                <button class="btn btn-sec" id="btnPen-sapata" onclick="togglePen('sapata')">✏️</button>
+                <button class="btn btn-success" onclick="baixarPNG('sapata')">⬇</button>
+                <button class="btn btn-cyan" onclick="toggleFS('wrap-sapata')">⛶</button>
+              </div>
+            </div>
+            <div class="angle-bar" id="anglebar-sapata"><label>Yaw° <input type="number" id="yawNum-sapata" value="-36" step="1" onchange="setYawDeg('sapata', this.value)"></label><input type="range" id="yawRange-sapata" min="-360" max="360" value="-36" oninput="setYawDeg('sapata', this.value)"><label>Pitch° <input type="number" id="pitchNum-sapata" value="19" step="1" onchange="setPitchDeg('sapata', this.value)"></label><input type="range" id="pitchRange-sapata" min="-360" max="360" value="19" oninput="setPitchDeg('sapata', this.value)"><label>Passo° <input type="number" id="step-sapata" value="15" min="0" max="360" step="1" onchange="setAngleConfig('sapata')"></label><label>Min° <input type="number" id="yawMin-sapata" value="-3600" step="15" onchange="setAngleConfig('sapata')"></label><label>Max° <input type="number" id="yawMax-sapata" value="3600" step="15" onchange="setAngleConfig('sapata')"></label><button class="btn btn-sec" onclick="unlockAllAngles('sapata')">∞ Livre</button></div>
+          <div class="pen-bar" id="penbar-sapata">
+              <input type="color" id="color-sapata" value="#f59e0b">
+              <input type="range" id="size-sapata" min="1" max="10" value="3">
+              <button class="btn btn-sec" onclick="addNota('sapata')">📝</button>
+              <button class="btn btn-sec" onclick="undoPen('sapata')">↩</button>
+              <button class="btn btn-success" onclick="savePen('sapata')">💾</button>
+              <button class="btn" onclick="clearPen('sapata')">🗑</button>
+            </div>
+            <div class="vp-stage small" id="stage-sapata">
+              <canvas class="gl-canvas" id="gl-sapata"></canvas>
+              <canvas class="draw-canvas" id="draw-sapata"></canvas>
+              <div class="vp-hint" id="hint-sapata">Livre 360° • 2 dedos: zoom</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-materiais" class="panel" style="display:none;">
+      <div class="card">
+        <div class="card-title">Lista Completa de Materiais</div>
+        <table><thead><tr><th>Item</th><th>Especificação</th><th>Qtd</th><th>Unid.</th></tr></thead><tbody id="tbMateriais"></tbody></table>
+      </div>
+    </div>
+
+    <div id="tab-cortes" class="panel" style="display:none;">
+      <div class="card">
+        <div class="card-title">Plano de Corte &amp; Fabricação</div>
+        <table><thead><tr><th>Peça</th><th>Medida</th><th>Qtd</th><th>Fabricação</th></tr></thead><tbody id="tbCortes"></tbody></table>
+      </div>
+    </div>
+
+    <div id="tab-montagem" class="panel" style="display:none;">
+      <div class="card">
+        <div class="card-title">Guia de Montagem (5 Etapas)</div>
+        <div id="listaMontagem"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-pdf" id="modalPDF">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div>
+        <h2 id="pdfTitulo">Projeto de Fabricação</h2>
+        <div id="pdfMeta" style="font-size:12px;color:#333;"></div>
+      </div>
+      <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-accent" onclick="imprimirPDF()">🖨️ Imprimir / PDF</button>
+        <button class="btn btn-success" onclick="baixarRelatorioHTML()">⬇ Baixar HTML</button>
+        <button class="btn" onclick="fecharPDF()">✕ Fechar</button>
+      </div>
+    </div>
+    <h4>1. Galpão Completo 3D</h4>
+    <img id="pdfImgG" alt="Galpão 3D" style="max-height:340px;object-fit:contain;">
+    <div class="modal-imgs">
+      <div><h4>2. Tesoura 3D</h4><img id="pdfImgT" alt="Tesoura 3D"></div>
+      <div><h4>3. Sapata + Pilar 3D</h4><img id="pdfImgS" alt="Sapata 3D"></div>
+    </div>
+    <h4>Plano de Corte</h4>
+    <table><thead><tr><th>Peça</th><th>Medida</th><th>Qtd</th><th>Fabricação</th></tr></thead><tbody id="pdfCortes"></tbody></table>
+    <h4 style="margin-top:12px;">Lista de Materiais</h4>
+    <table><thead><tr><th>Item</th><th>Especificação</th><th>Qtd</th><th>Unid.</th></tr></thead><tbody id="pdfMateriais"></tbody></table>
+  </div>
+</div>
+
+<div class="fab-bar">
+  <button class="fab-btn red" onclick="salvarProjeto()">💾 Salvar</button>
+  <button class="fab-btn" onclick="abrirPDFFabricacao()">📄 PDF</button>
+</div>
+
+<script>
+const STORAGE_KEY = 'galpao_pro_jr_3d_dark_v3';
+const LOGO_KEY = 'galpao_pro_jr_logo_v1';
+let mostrarMedidas = true, mostrarTelha = true;
+
+const stateVP = {
+  galpao: { yaw: -0.68, pitch: 0.36, dist: 1.0, lock: 'free', stepDeg: 15, yawMin: -3600, yawMax: 3600, pitchMin: -3600, pitchMax: 3600, angleOpen: false, invertDir: false, pen: false, strokes: [] },
+  tesoura: { yaw: 0.08, pitch: 0.14, dist: 1.0, lock: 'free', stepDeg: 15, yawMin: -3600, yawMax: 3600, pitchMin: -3600, pitchMax: 3600, angleOpen: false, invertDir: false, pen: false, strokes: [] },
+  sapata: { yaw: -0.62, pitch: 0.34, dist: 1.0, lock: 'free', stepDeg: 15, yawMin: -3600, yawMax: 3600, pitchMin: -3600, pitchMax: 3600, angleOpen: false, invertDir: false, pen: false, strokes: [] }
+};
+
+function showToast(msg) {
+  const el = document.getElementById('toastMsg');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove('show'), 2000);
+}
+function telaCheiaApp() {
+  if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else if (document.fullscreenElement && document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+  document.body.classList.toggle('app-full');
+}
+function carregarLogo(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => { localStorage.setItem(LOGO_KEY, ev.target.result); aplicarLogo(ev.target.result); };
+  r.readAsDataURL(f);
+}
+function aplicarLogo(src) {
+  const img = document.getElementById('logoImg');
+  img.src = src; img.style.display = 'block';
+  document.getElementById('defaultLogoSvg').style.display = 'none';
+}
+function trocarAba(aba, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + aba).style.display = 'block';
+  btn.classList.add('active');
+  if (aba === '3d') renderAll();
+}
+function lerDados() {
+  const largura = Math.max(3, +document.getElementById('largura').value || 7);
+  const comprimento = Math.max(4, +document.getElementById('comprimento').value || 12);
+  const peDireito = Math.max(2.5, +document.getElementById('peDireito').value || 4.5);
+  const inclinacao = Math.max(0, +document.getElementById('inclinacao').value || 0);
+  const tipoCobertura = document.getElementById('tipoCobertura')?.value || 'duas';
+  const folgaBanzoSup = Math.max(0, +document.getElementById('folgaBanzoSup')?.value ?? 0.20);
+
+  const modoBeiral = document.getElementById('modoBeiral')?.value || 'igual';
+  const beiralRaw = Math.max(0, +document.getElementById('beiral')?.value || 0);
+  const beiralLat = modoBeiral === 'zero' ? 0 : beiralRaw;
+  const beiralOitao = modoBeiral === 'igual' ? beiralRaw : 0;
+
+  const modoTesoura = document.getElementById('modoTesoura')?.value || 'custom';
+  const pontaEsqRaw = Math.max(0, +document.getElementById('tesouraPontaEsq')?.value ?? 0.2);
+  const meioRaw = Math.max(0, +document.getElementById('tesouraMeio')?.value ?? 1.2);
+  const pontaDirRaw = Math.max(0, +document.getElementById('tesouraPontaDir')?.value ?? 0.2);
+
+  const inclFlecha = (largura / 2) * (inclinacao / 100);
+  let pontaEsq = pontaEsqRaw, meioAlt = meioRaw, pontaDir = pontaDirRaw;
+  if (modoTesoura === 'zero') {
+    pontaEsq = 0; meioAlt = 0; pontaDir = 0;
+  } else if (modoTesoura === 'incl') {
+    pontaEsq = 0; meioAlt = inclFlecha; pontaDir = 0;
+  }
+
+  const vaoTesoura = Math.max(2.5, +document.getElementById('vaoTesoura').value || 4);
+  const espTerca = Math.max(0.8, +document.getElementById('espTerca').value || 1.2);
+  const qtdTravas = Math.max(1, +document.getElementById('qtdTravasTesoura').value || 7);
+  const padraoTruss = (document.getElementById('padraoTruss')?.value || 'W');
+  const qtdLong = Math.max(1, +document.getElementById('qtdLongarinas').value || 3);
+  const pesoBarra = Math.max(10, +document.getElementById('pesoBarra').value || 38);
+  const valorM2 = Math.max(0, +document.getElementById('valorM2').value || 140);
+  const etapa = +document.getElementById('etapaRange').value;
+  const empNome = document.getElementById('empNome').value || 'JR Serralheria & Mecânica Industrial';
+  const empResp = document.getElementById('empResp').value || 'Jéferson';
+  const empFone = document.getElementById('empFone').value || '051-995283930';
+  const cliNome = document.getElementById('cliNome').value || 'Cliente a definir';
+  const obraLocal = document.getElementById('obraLocal').value || 'Não informado';
+  const obsObra = document.getElementById('obsObra').value || '';
+
+  const numVaos = Math.max(1, Math.round(comprimento / vaoTesoura));
+  const numTesouras = numVaos + 1;
+  const numPilares = numTesouras * 2;
+  const vaoReal = comprimento / numVaos;
+
+  const larguraTotal = largura + beiralLat * 2;
+  const comprimentoTotal = comprimento + beiralOitao * 2;
+
+  const cumeeira = meioAlt;
+  const meiaLargura = largura / 2;
+
+  let aguaEsq, aguaDir, agua, aguaUma;
+  if (tipoCobertura === 'uma' || tipoCobertura === 'meia') {
+    const spanMeia = tipoCobertura === 'meia' ? meiaLargura : largura;
+    const quedaMeia = Math.max(0.1, spanMeia * (inclinacao / 100));
+    aguaUma = Math.hypot(spanMeia + beiralLat, quedaMeia) + folgaBanzoSup;
+    aguaEsq = aguaUma;
+    aguaDir = aguaUma;
+    agua = aguaUma;
+  } else {
+    aguaEsq = Math.hypot(meiaLargura + beiralLat, Math.max(0, (meioAlt + beiralLat * (inclinacao / 100)) - pontaEsq)) + folgaBanzoSup;
+    aguaDir = Math.hypot(meiaLargura + beiralLat, Math.max(0, (meioAlt + beiralLat * (inclinacao / 100)) - pontaDir)) + folgaBanzoSup;
+    agua = (aguaEsq + aguaDir) / 2;
+    aguaUma = agua;
+  }
+
+  const areaPiso = largura * comprimento;
+  const areaCobertura = larguraTotal * comprimentoTotal;
+  const linhasTerca = Math.max(3, Math.ceil(agua / espTerca));
+  const multAguas = tipoCobertura === 'uma' ? 1 : 2;
+  const compTercaTotal = (linhasTerca * multAguas) * comprimentoTotal + (qtdLong * 2) * comprimento;
+  const barrasTerca = Math.ceil((compTercaTotal * 1.1) / 6);
+
+  const diagEst = qtdTravas * Math.max(0.4, (meioAlt + (pontaEsq + pontaDir) / 2) * 0.65);
+  const compPerfilTotal = numPilares * peDireito + numTesouras * (largura + aguaEsq + aguaDir + diagEst);
+  const barrasPerfil = Math.ceil((compPerfilTotal * 1.12) / 6);
+  const pesoTotal = barrasPerfil * pesoBarra + barrasTerca * 22;
+  const telhas = Math.ceil((areaCobertura * 1.08) / 1.0);
+
+  return {
+    empNome, empResp, empFone, cliNome, obraLocal, obsObra,
+    tipoCobertura, folgaBanzoSup,
+    largura, beiral: beiralLat, beiralLat, beiralOitao, modoBeiral,
+    larguraTotal, comprimento, comprimentoTotal,
+    peDireito, inclinacao, vaoReal, numVaos, numTesouras, numPilares,
+    cumeeira, pontaEsq, meioAlt, pontaDir, modoTesoura,
+    agua, aguaEsq, aguaDir, aguaUma, areaPiso, areaCobertura,
+    linhasTerca, qtdTravas, padraoTruss, qtdLong,
+    barrasPerfil, barrasTerca, pesoTotal, telhas, valorM2, etapa
+  };
+}
+function proj(pt, vp, w, h, scale) {
+  const cy = Math.cos(vp.yaw), sy = Math.sin(vp.yaw), cp = Math.cos(vp.pitch), sp = Math.sin(vp.pitch);
+  const x1 = pt[0]*cy - pt[2]*sy, z1 = pt[0]*sy + pt[2]*cy;
+  const y2 = pt[1]*cp - z1*sp, z2 = pt[1]*sp + z1*cp;
+  const f = scale / Math.max(0.25, vp.dist), persp = 1 / (1 + z2*0.022);
+  return [w/2 + x1*f*persp, h/2 - y2*f*persp, z2];
+}
+function line3D(ctx, vp, w, h, sc, a, b, color, lw=2, dash=[]) {
+  const p1 = proj(a, vp, w, h, sc), p2 = proj(b, vp, w, h, sc);
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke(); ctx.restore();
+}
+function dimLine3D(ctx, vp, w, h, sc, a, b, text, offset=[0,0,0], color='#f59e0b', bg='rgba(15,23,42,0.94)', border='#f59e0b') {
+  if (!mostrarMedidas) return;
+  const a2 = [a[0]+offset[0], a[1]+offset[1], a[2]+offset[2]];
+  const b2 = [b[0]+offset[0], b[1]+offset[1], b[2]+offset[2]];
+  line3D(ctx, vp, w, h, sc, a, a2, color, 1.2, [3,3]);
+  line3D(ctx, vp, w, h, sc, b, b2, color, 1.2, [3,3]);
+  line3D(ctx, vp, w, h, sc, a2, b2, color, 1.8);
+  const pA = proj(a2, vp, w, h, sc), pB = proj(b2, vp, w, h, sc);
+  const ang = Math.atan2(pB[1]-pA[1], pB[0]-pA[0]);
+  const drawArrow = (p, dir) => {
+    const s = 7;
+    ctx.save(); ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(p[0], p[1]);
+    ctx.lineTo(p[0] - dir*s*Math.cos(ang-0.45), p[1] - dir*s*Math.sin(ang-0.45));
+    ctx.lineTo(p[0] - dir*s*Math.cos(ang+0.45), p[1] - dir*s*Math.sin(ang+0.45));
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  };
+  drawArrow(pA, 1); drawArrow(pB, -1);
+  const mid = [(a2[0]+b2[0])/2, (a2[1]+b2[1])/2, (a2[2]+b2[2])/2];
+  label3D(ctx, vp, w, h, sc, mid, text, bg, '#fff', border);
+}
+function label3D(ctx, vp, w, h, sc, pt, text, bg='rgba(15,23,42,0.92)', fg='#f8fafc', border='#38bdf8') {
+  if (!mostrarMedidas) return;
+  const p = proj(pt, vp, w, h, sc);
+  ctx.save(); ctx.font = 'bold 12px Arial';
+  const tw = ctx.measureText(text).width + 12;
+  ctx.fillStyle = bg; ctx.strokeStyle = border; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.roundRect(p[0]-tw/2, p[1]-10, tw, 20, 5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, p[0], p[1]); ctx.restore();
+}
+function drawBoxWire(ctx, vp, w, h, sc, cx, cy, cz, sx, sy, sz, color, lw=1.8) {
+  const x0=cx-sx/2, x1=cx+sx/2, y0=cy-sy/2, y1=cy+sy/2, z0=cz-sz/2, z1=cz+sz/2;
+  const c = [[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]];
+  [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j]) => line3D(ctx,vp,w,h,sc,c[i],c[j],color,lw));
+}
+function drawGridFloor(ctx, vp, w, h, sc, yBase, L, C) {
+  for (let i = -8; i <= 8; i++) {
+    const off = i * 1.5;
+    line3D(ctx, vp, w, h, sc, [-L*1.4, yBase-0.3, off], [L*1.4, yBase-0.3, off], 'rgba(56,189,248,0.12)', 1);
+    line3D(ctx, vp, w, h, sc, [off, yBase-0.3, -C*1.2], [off, yBase-0.3, C*1.2], 'rgba(56,189,248,0.12)', 1);
+  }
+}
+function drawTrussBracing(ctx, vp, w, h, sc, zPos, yBase, H, R, L, qtdTravas, lw=2.2) {
+  const nDiag = Math.max(1, parseInt(qtdTravas, 10) || 7);
+  const padrao = (document.getElementById('padraoTruss')?.value || 'W').toUpperCase();
+  const yBot = yBase + H;
+  const topY = x => yBot + (1 - Math.abs(x) / (L / 2)) * R;
+
+  const segs = Math.max(2, Math.min(nDiag, 12));
+  for (let k = 1; k < segs; k++) {
+    const x = -L / 2 + (k / segs) * L;
+    const yt = topY(x);
+    line3D(ctx, vp, w, h, sc, [x, yBot, zPos], [x, yt, zPos], '#94a3b8', lw * 0.8);
+  }
+  line3D(ctx, vp, w, h, sc, [0, yBot, zPos], [0, yBot + R, zPos], '#f59e0b', lw * 1.1);
+
+  const half = nDiag / 2;
+  const leftCount = Math.ceil(half);
+  const rightCount = Math.floor(half);
+
+  function drawSide(count, side) {
+    if (count <= 0) return;
+    const dir = side; // -1 esquerda, +1 direita
+    const basePt = [0, yBot, zPos];
+    const peakPt = [dir * (L / 2), yBot, zPos];
+    const ridgePt = [0, yBot + R, zPos];
+    const eavePt = [dir * (L / 2), yBot, zPos];
+
+    if (padrao === 'M') {
+      // Padrão M: pernas azuis sobem até a cumeeira e descem para nós intermediários ao longo da água
+      const steps = Math.max(1, count);
+      let prev = ridgePt;
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps;
+        const x = dir * t * (L / 2);
+        const yTop = yBot + (1 - t) * R;
+        const curr = (i % 2 === 1) ? [x, yBot, zPos] : [x, yTop, zPos];
+        line3D(ctx, vp, w, h, sc, prev, curr, '#38bdf8', lw * 1.15);
+        prev = curr;
+      }
+      if (steps % 2 === 1) {
+        line3D(ctx, vp, w, h, sc, prev, eavePt, '#38bdf8', lw * 1.15);
+      }
+    } else {
+      // Padrão W: diagonais azuis partem do centro inferior em V/W até os nós da água e do banzo
+      const steps = Math.max(1, count);
+      let prev = basePt;
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps;
+        const x = dir * t * (L / 2);
+        const yTop = yBot + (1 - t) * R;
+        const curr = (i % 2 === 1) ? [x, yTop, zPos] : [x, yBot, zPos];
+        line3D(ctx, vp, w, h, sc, prev, curr, '#38bdf8', lw * 1.15);
+        prev = curr;
+      }
+      if (steps % 2 === 1) {
+        line3D(ctx, vp, w, h, sc, prev, peakPt, '#38bdf8', lw * 1.15);
+      }
+    }
+  }
+
+  drawSide(leftCount, -1);
+  drawSide(rightCount, 1);
+}
+function renderGalpao(d) {
+  const cv = document.getElementById('gl-galpao'), st = document.getElementById('stage-galpao');
+  const w = cv.width = st.clientWidth || 720, h = cv.height = st.clientHeight || 420;
+  const ctx = cv.getContext('2d');
+  const grad = ctx.createRadialGradient(w*0.5, h*0.35, 20, w*0.5, h*0.5, Math.max(w,h)*0.75);
+  grad.addColorStop(0, '#162238'); grad.addColorStop(1, '#070b14');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+  const vp = stateVP.galpao, sc = Math.min(w, h) / (Math.max(d.largura, d.comprimento, d.peDireito) * 1.42);
+  const L = d.largura, C = d.comprimento, H = d.peDireito, R = d.cumeeira, yBase = -H/2;
+  drawGridFloor(ctx, vp, w, h, sc, yBase, L, C);
+  const extO = d.beiral || 0;
+  const zMin = -C/2 - extO;
+  const zMax = C/2 + extO;
+  const isUma = d.tipoCobertura === 'uma';
+  const isMeia = d.tipoCobertura === 'meia';
+  const fSup = d.folgaBanzoSup || 0.20;
+  const quedaUma = Math.max(0.15, L * (d.inclinacao / 100));
+  const quedaMeia = Math.max(0.15, (L/2) * (d.inclinacao / 100));
+
+  for (let i = 0; i <= d.numVaos; i++) {
+    const z = -C/2 + i*d.vaoReal;
+    if (d.etapa >= 1) {
+      drawBoxWire(ctx,vp,w,h,sc,-L/2,yBase-0.15,z,0.72,0.32,0.72,'#f59e0b',1.6);
+      drawBoxWire(ctx,vp,w,h,sc,L/2,yBase-0.15,z,0.72,0.32,0.72,'#f59e0b',1.6);
+    }
+    if (d.etapa >= 2) {
+      const hE = (isUma || isMeia) ? H + quedaUma : H;
+      line3D(ctx,vp,w,h,sc,[-L/2,yBase,z],[-L/2,yBase+hE,z],'#e2e8f0',4);
+      line3D(ctx,vp,w,h,sc,[L/2,yBase,z],[L/2,yBase+H,z],'#e2e8f0',4);
+    }
+    if (d.etapa >= 3) {
+      if (isUma || isMeia) {
+        const hE = H + quedaUma;
+        const corTopo = isMeia ? '#38bdf8' : '#f59e0b';
+        line3D(ctx,vp,w,h,sc,[-L/2,yBase+hE,z],[L/2,yBase+H,z],corTopo,4.0);
+        line3D(ctx,vp,w,h,sc,[-L/2,yBase+H,z],[L/2,yBase+H,z],'#cbd5e1',2.6);
+        const nDiagU = Math.max(2, Math.min(d.qtdTravas, 10));
+        for (let k = 0; k < nDiagU; k++) {
+          const t0 = k / nDiagU, t1 = (k + 1) / nDiagU;
+          const x0 = -L/2 + t0*L, x1 = -L/2 + t1*L;
+          const yTop0 = yBase + H + (1-t0)*quedaUma, yTop1 = yBase + H + (1-t1)*quedaUma;
+          line3D(ctx,vp,w,h,sc,[x0,yBase+H,z],[x0,yTop0,z],'#94a3b8',1.4);
+          line3D(ctx,vp,w,h,sc,[x0,yBase+H,z],[x1,yTop1,z],corTopo,1.6);
+        }
+      } else {
+        line3D(ctx,vp,w,h,sc,[-L/2,yBase+H,z],[L/2,yBase+H,z],'#cbd5e1',3);
+        line3D(ctx,vp,w,h,sc,[-L/2,yBase+H,z],[0,yBase+H+R,z],'#f59e0b',3.8);
+        line3D(ctx,vp,w,h,sc,[L/2,yBase+H,z],[0,yBase+H+R,z],'#f59e0b',3.8);
+        drawTrussBracing(ctx,vp,w,h,sc,z,yBase,H,R,L,d.qtdTravas,1.5);
+      }
+    }
+  }
+  if (d.etapa >= 4) {
+    for (let l=1;l<=d.qtdLong;l++){
+      const yl=yBase+(l/(d.qtdLong+1))*H;
+      line3D(ctx,vp,w,h,sc,[-L/2,yl,-C/2],[-L/2,yl,C/2],'#94a3b8',2);
+      line3D(ctx,vp,w,h,sc,[L/2,yl,-C/2],[L/2,yl,C/2],'#94a3b8',2);
+    }
+    for (let k=0;k<=d.linhasTerca;k++){
+      const t=k/d.linhasTerca;
+      if (isUma || isMeia) {
+        const q = isMeia ? quedaUma : quedaUma;
+        const xU = -L/2 + t*L, yU = yBase + H + (1-t)*q + fSup + 0.08;
+        line3D(ctx,vp,w,h,sc,[xU,yU,zMin],[xU,yU,zMax], isMeia ? '#38bdf8' : '#38bdf8',1.7);
+      } else {
+        const x1=-L/2+t*(L/2), x2=L/2-t*(L/2), yT=yBase+H+t*R+fSup+0.08;
+        line3D(ctx,vp,w,h,sc,[x1,yT,zMin],[x1,yT,zMax],'#38bdf8',1.7);
+        line3D(ctx,vp,w,h,sc,[x2,yT,zMin],[x2,yT,zMax],'#38bdf8',1.7);
+      }
+    }
+  }
+  if (d.etapa >= 5 && mostrarTelha) {
+    const ext = d.beiral || 0;
+    const dropExt = ext * (d.inclinacao / 100);
+    const spanZ = zMax - zMin;
+    for (let i=0;i<=12;i++){
+      const z = zMin + (i/12)*spanZ;
+      if (isUma || isMeia) {
+        const corTelha = isMeia ? 'rgba(56,189,248,0.62)' : 'rgba(245,158,11,0.62)';
+        line3D(ctx,vp,w,h,sc,[-L/2-ext,yBase+H+quedaUma+dropExt+fSup+0.12,z],[L/2+ext,yBase+H-dropExt+fSup+0.12,z],corTelha,2.6);
+      } else {
+        line3D(ctx,vp,w,h,sc,[-L/2-ext,yBase+H+fSup+0.12-dropExt,z],[0,yBase+H+R+fSup+0.12,z],'rgba(245,158,11,0.52)',2.4);
+        line3D(ctx,vp,w,h,sc,[L/2+ext,yBase+H+fSup+0.12-dropExt,z],[0,yBase+H+R+fSup+0.12,z],'rgba(245,158,11,0.52)',2.4);
+      }
+    }
+  }
+  dimLine3D(ctx,vp,w,h,sc,[-L/2,yBase,C/2],[L/2,yBase,C/2],`Largura: ${L.toFixed(2)} m`,[0,-0.55,0.55]);
+  dimLine3D(ctx,vp,w,h,sc,[-L/2,yBase,-C/2],[-L/2,yBase,C/2],`Comp.: ${C.toFixed(2)} m`,[-0.85,-0.55,0]);
+  dimLine3D(ctx,vp,w,h,sc,[-L/2,yBase,C/2],[-L/2,yBase+H,C/2],`Pé-dir: ${H.toFixed(2)} m`,[-0.85,0,0]);
+  const rLabel = (isUma || isMeia) ? quedaUma : R;
+  const lblNome = isMeia ? 'Topo Meia Água' : (isUma ? 'Topo 1 Água' : 'Cumeeira');
+  label3D(ctx,vp,w,h,sc,[0,yBase+H+rLabel+fSup+0.55,0],`${lblNome}: ${(H+rLabel).toFixed(2)} m`, isMeia ? 'rgba(3,105,161,0.92)' : 'rgba(180,83,9,0.92)','#fff', isMeia ? '#38bdf8' : '#f59e0b');
+  redrawStrokes('galpao');
+}
+function renderTesoura(d) {
+  const cv = document.getElementById('gl-tesoura'), st = document.getElementById('stage-tesoura');
+  const w = cv.width = st.clientWidth || 420, h = cv.height = st.clientHeight || 300;
+  const ctx = cv.getContext('2d');
+  const grad = ctx.createRadialGradient(w*0.5,h*0.4,10,w*0.5,h*0.5,Math.max(w,h)*0.75);
+  grad.addColorStop(0,'#162238'); grad.addColorStop(1,'#070b14');
+  ctx.fillStyle = grad; ctx.fillRect(0,0,w,h);
+  const vp = stateVP.tesoura, L = d.largura;
+  const fSup = d.folgaBanzoSup || 0.20;
+  const isUma = d.tipoCobertura === 'uma';
+  const isMeia = d.tipoCobertura === 'meia';
+  const yE = -(d.pontaEsq || 0), yM = (d.meioAlt || 0), yD = -(d.pontaDir || 0);
+  const maxSpan = Math.max(L, yM - Math.min(yE, yD) + 1.8);
+  const sc = Math.min(w,h)/(maxSpan*1.24);
+  const yMid = (yE + yM + yD) / 3;
+  const pE = [-L/2, yE - yMid, 0];
+  const pM = [0, yM - yMid, 0];
+  const pD = [L/2, yD - yMid, 0];
+  const extL = d.beiralLat || 0;
+  const dropL = extL * (d.inclinacao / 100);
+
+  if (isUma) {
+    const q = Math.max(0.15, L * (d.inclinacao / 100));
+    const xBaseE = -L/2;
+    const xBaseD = L/2;
+    const yBaseE = -q/2;
+    const yBaseD = -q/2;
+    const yTopE = q/2;
+    const yTopD = -q/2;
+
+    const pBotE = [xBaseE, yBaseE, 0];
+    const pBotD = [xBaseD, yBaseD, 0];
+    const pTopE = [xBaseE, yTopE, 0];
+    const pTopD = [xBaseD, yTopD, 0];
+
+    line3D(ctx,vp,w,h,sc,pBotE,pBotD,'#f8fafc',4.2);
+    line3D(ctx,vp,w,h,sc,pTopE,pTopD,'#f59e0b',5.0);
+    line3D(ctx,vp,w,h,sc,pBotE,pTopE,'#f59e0b',4.0);
+    line3D(ctx,vp,w,h,sc,pBotD,pTopD,'#f59e0b',4.0);
+
+    const nDiagM = Math.max(2, Math.min(d.qtdTravas, 10));
+    for (let k = 0; k < nDiagM; k++) {
+      const t0 = k / nDiagM, t1 = (k + 1) / nDiagM;
+      const x0 = xBaseE + t0 * L;
+      const x1 = xBaseE + t1 * L;
+      const yT0 = (q/2) - t0 * q;
+      const yT1 = (q/2) - t1 * q;
+      line3D(ctx,vp,w,h,sc,[x0,yBaseE,0],[x0,yT0,0],'#94a3b8',1.6);
+      line3D(ctx,vp,w,h,sc,[x0,yBaseE,0],[x1,yT1,0],'#38bdf8',2.0);
+    }
+
+    dimLine3D(ctx,vp,w,h,sc,pBotE,pBotD,`Banzo Inf.: ${L.toFixed(2)} m`,[0,-0.85,0],'#38bdf8');
+    label3D(ctx,vp,w,h,sc,[0, yTopE + 0.72, 0],`1 Água: ${d.aguaUma.toFixed(2)} m`,'rgba(15,23,42,0.94)','#fff','#f59e0b');
+  } else if (isMeia) {
+    const q = Math.max(0.15, L * (d.inclinacao / 100));
+    const xBaseE = -L/2;
+    const xBaseD = L/2;
+    const yBaseE = -q/2;
+    const yBaseD = -q/2;
+    const yTopE = q/2;
+    const yTopD = -q/2;
+
+    const pBotE = [xBaseE, yBaseE, 0];
+    const pBotD = [xBaseD, yBaseD, 0];
+    const pTopE = [xBaseE, yTopE, 0];
+    const pTopD = [xBaseD, yTopD, 0];
+
+    line3D(ctx,vp,w,h,sc,pBotE,pBotD,'#f8fafc',4.2);
+    line3D(ctx,vp,w,h,sc,pTopE,pTopD,'#38bdf8',5.2);
+    line3D(ctx,vp,w,h,sc,pBotE,pTopE,'#38bdf8',4.0);
+    line3D(ctx,vp,w,h,sc,pBotD,pTopD,'#38bdf8',4.0);
+
+    const nDiagM = Math.max(2, Math.min(d.qtdTravas, 10));
+    for (let k = 0; k < nDiagM; k++) {
+      const t0 = k / nDiagM, t1 = (k + 1) / nDiagM;
+      const x0 = xBaseE + t0 * L;
+      const x1 = xBaseE + t1 * L;
+      const yT0 = (q/2) - t0 * q;
+      const yT1 = (q/2) - t1 * q;
+      line3D(ctx,vp,w,h,sc,[x0,yBaseE,0],[x0,yT0,0],'#94a3b8',1.6);
+      line3D(ctx,vp,w,h,sc,[x0,yBaseE,0],[x1,yT1,0],'#38bdf8',2.0);
+    }
+
+    dimLine3D(ctx,vp,w,h,sc,pBotE,pBotD,`Banzo Inf.: ${L.toFixed(2)} m`,[0,-0.85,0],'#38bdf8');
+    label3D(ctx,vp,w,h,sc,[0, yTopE + 0.72, 0],`Meia Água: ${d.aguaUma.toFixed(2)} m`,'rgba(3,105,161,0.94)','#fff','#38bdf8');
+  } else {
+    const pEExt = [-L/2-extL, yE - yMid - dropL, 0];
+    const pDExt = [L/2+extL, yD - yMid - dropL, 0];
+    line3D(ctx,vp,w,h,sc,pE,pD,'#f8fafc',4.5);
+    line3D(ctx,vp,w,h,sc,pEExt,pM,'#f59e0b',5);
+    line3D(ctx,vp,w,h,sc,pDExt,pM,'#f59e0b',5);
+    line3D(ctx,vp,w,h,sc,pE,pEExt,'#f59e0b',4.5);
+    line3D(ctx,vp,w,h,sc,pD,pDExt,'#f59e0b',4.5);
+    drawTrussBracing(ctx,vp,w,h,sc,0,yE-yMid,0,Math.max(0.05, yM - yE),L,d.qtdTravas,2.3);
+    dimLine3D(ctx,vp,w,h,sc,pE,pD,`Banzo Inf.: ${L.toFixed(2)} m`,[0,-0.85,0],'#38bdf8');
+    const midE = [(pEExt[0]+pM[0])/2, (pEExt[1]+pM[1])/2, 0];
+    const midD = [(pDExt[0]+pM[0])/2, (pDExt[1]+pM[1])/2, 0];
+    const slopeE = Math.atan2(pM[1]-pEExt[1], pM[0]-pEExt[0]);
+    const slopeD = Math.atan2(pDExt[1]-pM[1], pDExt[0]-pM[0]);
+    const offE = [-Math.sin(slopeE)*0.75, Math.cos(slopeE)*0.75, 0];
+    const offD = [-Math.sin(slopeD)*0.75, Math.cos(slopeD)*0.75, 0];
+    label3D(ctx,vp,w,h,sc,[midE[0]+offE[0], midE[1]+offE[1], 0],`Água Esq.: ${d.aguaEsq.toFixed(2)} m`,'rgba(15,23,42,0.94)','#fff','#f59e0b');
+    label3D(ctx,vp,w,h,sc,[midD[0]+offD[0], midD[1]+offD[1], 0],`Água Dir.: ${d.aguaDir.toFixed(2)} m`,'rgba(15,23,42,0.94)','#fff','#f59e0b');
+    label3D(ctx,vp,w,h,sc,[0, pM[1]+0.72, 0],`Cum.: ${(yM - Math.min(yE,yD)).toFixed(2)} m`,'rgba(180,83,9,0.92)','#fff','#f59e0b');
+  }
+  redrawStrokes('tesoura');
+}
+function renderSapata(d) {
+  const cv = document.getElementById('gl-sapata'), st = document.getElementById('stage-sapata');
+  const w = cv.width = st.clientWidth || 420, h = cv.height = st.clientHeight || 300;
+  const ctx = cv.getContext('2d');
+  const grad = ctx.createRadialGradient(w*0.5,h*0.4,10,w*0.5,h*0.5,Math.max(w,h)*0.75);
+  grad.addColorStop(0,'#162238'); grad.addColorStop(1,'#070b14');
+  ctx.fillStyle = grad; ctx.fillRect(0,0,w,h);
+  const vp = stateVP.sapata, sc = Math.min(w,h)/3.0;
+  drawGridFloor(ctx,vp,w,h,sc,-0.75,2.2,2.2);
+  drawBoxWire(ctx,vp,w,h,sc,0,-0.55,0,1.2,0.45,1.2,'#94a3b8',2.4);
+  drawBoxWire(ctx,vp,w,h,sc,0,-0.28,0,0.56,0.08,0.56,'#ef4444',2.4);
+  drawBoxWire(ctx,vp,w,h,sc,0,0.38,0,0.26,1.25,0.26,'#f59e0b',2.6);
+  label3D(ctx,vp,w,h,sc,[0,-0.92,0.55],'Sapata 60x60x40cm');
+  label3D(ctx,vp,w,h,sc,[0.58,-0.28,0],'Chapa 30x30x12mm','rgba(153,27,27,0.92)','#fff','#ef4444');
+  label3D(ctx,vp,w,h,sc,[0,1.15,0],`Pilar ${d.peDireito.toFixed(2)}m`);
+  redrawStrokes('sapata');
+}
+function renderAll() { const d = lerDados(); renderGalpao(d); renderTesoura(d); renderSapata(d); }
+function atualizarTudo() {
+  const d = lerDados();
+  document.getElementById('displayEmpresa').textContent = d.empNome;
+  document.getElementById('displayContato').textContent = `Resp.: ${d.empResp} • Tel: ${d.empFone}`;
+  document.getElementById('kpiRow').innerHTML = `
+    <div class="kpi"><span>Área Piso</span><strong>${d.areaPiso.toFixed(0)} m²</strong></div>
+    <div class="kpi"><span>Pilares</span><strong>${d.numPilares} un</strong></div>
+    <div class="kpi"><span>Tesouras</span><strong>${d.numTesouras} un</strong></div>
+    <div class="kpi"><span>Diagonais</span><strong>${d.qtdTravas} un</strong></div>
+    <div class="kpi"><span>Peso Est.</span><strong>${d.pesoTotal.toFixed(0)} kg</strong></div>
+  `;
+  document.getElementById('tbMateriais').innerHTML = [
+    ['Estrutura Principal', 'U Enrijecido / Metalon', d.barrasPerfil, 'barras 6m'],
+    ['Terças + Longarinas', 'U 100x40x15x2mm', d.barrasTerca, 'barras 6m'],
+    ['Telhas', 'Trapezoidal 0,50mm', d.telhas, 'peças'],
+    ['Chapas Base', '300x300x12mm', d.numPilares, 'chapas'],
+    ['Chumbadores', '5/8" x 200mm', d.numPilares*4, 'conj.']
+  ].map(([a,b,c,u]) => `<tr><td><strong>${a}</strong></td><td>${b}</td><td><span class="tag-qtd">${c}</span></td><td>${u}</td></tr>`).join('');
+  document.getElementById('tbCortes').innerHTML = [
+    ['Pilar', d.peDireito.toFixed(2)+' m', d.numPilares, 'Soldar chapa base no esquadro'],
+    ['Banzo Inf. Tesoura', d.largura.toFixed(2)+' m', d.numTesouras, 'Gabarito plano'],
+    ['Banzo Sup.', d.aguaUma.toFixed(2)+' m', (d.tipoCobertura==='uma'||d.tipoCobertura==='meia') ? d.numTesouras : d.numTesouras*2, d.tipoCobertura==='meia' ? 'Meia água (+folga)' : (d.tipoCobertura==='uma' ? 'Uma água (+folga)' : 'Duas águas (+folga)')],
+    ['Longarina / Terça', d.vaoReal.toFixed(2)+' m', (d.linhasTerca*2+d.qtdLong*2)*d.numVaos, 'Alinhar com linha']
+  ].map(([a,b,c,f]) => `<tr><td><strong>${a}</strong></td><td><span class="tag-corte">${b}</span></td><td><span class="tag-qtd">${c}</span></td><td>${f}</td></tr>`).join('');
+  document.getElementById('listaMontagem').innerHTML = [
+    '1. Marcação e sapatas de concreto',
+    '2. Erguimento dos pilares no prumo',
+    '3. Montagem das tesouras (treliça padrão)',
+    '4. Longarinas laterais e terças',
+    '5. Telhamento e acabamento'
+  ].map((t,i) => `<div class="step-card"><strong>${t}</strong><button class="btn btn-sec" onclick="document.getElementById('etapaRange').value=${i+1};atualizarTudo();trocarAba('3d',document.querySelector('.tab-btn'));">Ver no 3D</button></div>`).join('');
+  renderAll();
+}
+function inverterSentido(id) {
+  stateVP[id].invertDir = !stateVP[id].invertDir;
+  salvarConfigLocal();
+  showToast(stateVP[id].invertDir ? 'Sentido invertido' : 'Sentido normal');
+}
+
+function degToRad(g) { return g * Math.PI / 180; }
+function radToDeg(r) { return Math.round((r * 180 / Math.PI) * 10) / 10; }
+function clampYawDeg(id, deg) {
+  const vp = stateVP[id];
+  const minD = Number.isFinite(vp.yawMin) ? vp.yawMin : -3600;
+  const maxD = Number.isFinite(vp.yawMax) ? vp.yawMax : 3600;
+  return Math.max(minD, Math.min(maxD, deg));
+}
+function syncAngleInputs(id) {
+  const vp = stateVP[id];
+  const yawDeg = radToDeg(vp.yaw);
+  const pitchDeg = radToDeg(vp.pitch);
+  const yn = document.getElementById('yawNum-' + id);
+  const pn = document.getElementById('pitchNum-' + id);
+  const yr = document.getElementById('yawRange-' + id);
+  const pr = document.getElementById('pitchRange-' + id);
+  const st = document.getElementById('step-' + id);
+  const yMin = document.getElementById('yawMin-' + id);
+  const yMax = document.getElementById('yawMax-' + id);
+  if (yn && document.activeElement !== yn) yn.value = yawDeg;
+  if (pn && document.activeElement !== pn) pn.value = pitchDeg;
+  if (yr) yr.value = Math.max(-360, Math.min(360, Math.round(yawDeg)));
+  if (pr) pr.value = Math.max(-360, Math.min(360, Math.round(pitchDeg)));
+  if (st && document.activeElement !== st) st.value = vp.stepDeg ?? 15;
+  if (yMin && document.activeElement !== yMin) yMin.value = vp.yawMin ?? -3600;
+  if (yMax && document.activeElement !== yMax) yMax.value = vp.yawMax ?? 3600;
+}
+function toggleAngleBar(id) {
+  stateVP[id].angleOpen = !stateVP[id].angleOpen;
+  const bar = document.getElementById('anglebar-' + id);
+  const btn = document.getElementById('btnAng-' + id);
+  if (bar) bar.classList.toggle('show', stateVP[id].angleOpen);
+  if (btn) btn.classList.toggle('active', stateVP[id].angleOpen);
+  syncAngleInputs(id);
+}
+function setAngleConfig(id) {
+  const vp = stateVP[id];
+  const st = document.getElementById('step-' + id);
+  const yMin = document.getElementById('yawMin-' + id);
+  const yMax = document.getElementById('yawMax-' + id);
+  vp.stepDeg = Math.max(0, Math.min(360, Number.isFinite(+st?.value) ? +st.value : 15));
+  vp.yawMin = Number.isFinite(+yMin?.value) ? +yMin.value : -3600;
+  vp.yawMax = Number.isFinite(+yMax?.value) ? +yMax.value : 3600;
+  if (vp.yawMax < vp.yawMin) { const t = vp.yawMin; vp.yawMin = vp.yawMax; vp.yawMax = t; }
+  vp.yaw = degToRad(clampYawDeg(id, radToDeg(vp.yaw)));
+  syncAngleInputs(id);
+  renderAll();
+  salvarConfigLocal();
+}
+function setYawDeg(id, deg) {
+  const vp = stateVP[id];
+  const val = Number.isFinite(+deg) ? +deg : 0;
+  vp.yaw = degToRad(clampYawDeg(id, val));
+  syncAngleInputs(id);
+  renderAll();
+  salvarConfigLocal();
+}
+function setPitchDeg(id, deg) {
+  const vp = stateVP[id];
+  const val = Number.isFinite(+deg) ? +deg : 0;
+  vp.pitch = degToRad(val);
+  syncAngleInputs(id);
+  renderAll();
+  salvarConfigLocal();
+}
+function unlockAllAngles(id) {
+  const vp = stateVP[id];
+  vp.lock = 'free';
+  vp.stepDeg = 0;
+  vp.yawMin = -3600; vp.yawMax = 3600;
+  vp.pitchMin = -3600; vp.pitchMax = 3600;
+  const sel = document.getElementById('lock-' + id);
+  if (sel) sel.value = 'free';
+  document.getElementById('hint-' + id).textContent = 'Livre 360° (sem trava) • 2 dedos: zoom';
+  syncAngleInputs(id);
+  renderAll();
+  salvarConfigLocal();
+  showToast('Graus destravados!');
+}
+
+function setLock(id, val) {
+  stateVP[id].lock = val;
+  const vp = stateVP[id];
+  const stepCustom = Math.max(1, Math.min(360, vp.stepDeg || 15));
+  const map = {
+    free:'Livre 360° • 2 dedos: zoom',
+    customDeg:`Livre + Passo ${stepCustom}° (${vp.yawMin ?? -360}° a ${vp.yawMax ?? 360}°) • 2 dedos: zoom`,
+    deg90:'Passo 90° • 2 dedos: zoom',
+    deg180:'Passo 180° • 2 dedos: zoom',
+    deg270:'Passo 270° • 2 dedos: zoom',
+    yaw:'Só Esq/Dir • 2 dedos: zoom',
+    pitch:'Só Cima/Baixo • 2 dedos: zoom',
+    locked:'Giro travado • 2 dedos: zoom'
+  };
+  document.getElementById('hint-'+id).textContent = map[val] || map.free;
+  const stepMap = { deg90: Math.PI/2, deg180: Math.PI, deg270: (3*Math.PI)/2, customDeg: degToRad(stepCustom) };
+  if (stepMap[val]) {
+    const step = stepMap[val];
+    const snappedDeg = clampYawDeg(id, radToDeg(Math.round(vp.yaw / step) * step));
+    vp.yaw = degToRad(snappedDeg);
+    syncAngleInputs(id);
+    renderAll();
+  }
+  salvarConfigLocal();
+}
+['galpao','tesoura','sapata'].forEach(id => {
+  const cv = document.getElementById('gl-' + id);
+  let drag = false, lx = 0, ly = 0, pinchDist = 0;
+  cv.addEventListener('pointerdown', e => { if (stateVP[id].pen || stateVP[id].lock === 'locked') return; drag = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if (!drag || stateVP[id].pen) return;
+    const lk = stateVP[id].lock;
+    const dir = stateVP[id].invertDir ? -1 : 1;
+    const dx = (e.clientX - lx) * dir;
+    const dy = (e.clientY - ly) * dir;
+    const vp = stateVP[id];
+    if (lk === 'free' || lk === 'yaw') {
+      vp.yaw = degToRad(clampYawDeg(id, radToDeg(vp.yaw + dx * 0.012)));
+    } else if (lk === 'customDeg' && Math.abs(dx) > 28) {
+      const stRad = degToRad(Math.max(1, Math.min(360, vp.stepDeg || 15)));
+      vp.yaw = degToRad(clampYawDeg(id, radToDeg(vp.yaw + Math.sign(dx) * stRad)));
+      lx = e.clientX; ly = e.clientY; syncAngleInputs(id); renderAll(); salvarConfigLocal(); return;
+    } else if (lk === 'deg90' && Math.abs(dx) > 36) {
+      vp.yaw = degToRad(clampYawDeg(id, radToDeg(vp.yaw + Math.sign(dx) * (Math.PI / 2))));
+      lx = e.clientX; ly = e.clientY; syncAngleInputs(id); renderAll(); salvarConfigLocal(); return;
+    } else if (lk === 'deg180' && Math.abs(dx) > 48) {
+      vp.yaw = degToRad(clampYawDeg(id, radToDeg(vp.yaw + Math.sign(dx) * Math.PI)));
+      lx = e.clientX; ly = e.clientY; syncAngleInputs(id); renderAll(); salvarConfigLocal(); return;
+    } else if (lk === 'deg270' && Math.abs(dx) > 56) {
+      vp.yaw = degToRad(clampYawDeg(id, radToDeg(vp.yaw + Math.sign(dx) * ((3 * Math.PI) / 2))));
+      lx = e.clientX; ly = e.clientY; syncAngleInputs(id); renderAll(); salvarConfigLocal(); return;
+    }
+    if (lk === 'free' || lk === 'pitch') vp.pitch += dy * 0.012;
+    syncAngleInputs(id);
+    lx = e.clientX; ly = e.clientY; renderAll();
+  });
+  cv.addEventListener('pointerup', () => drag = false);
+  cv.addEventListener('wheel', e => { e.preventDefault(); stateVP[id].dist = Math.max(0.35, Math.min(3.0, stateVP[id].dist * (e.deltaY > 0 ? 1.12 : 0.89))); renderAll(); }, { passive: false });
+  cv.addEventListener('touchstart', e => { if (e.touches.length === 2) { drag = false; pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); } }, { passive: false });
+  cv.addEventListener('touchmove', e => {
+    if (e.touches.length === 2 && !stateVP[id].pen) {
+      e.preventDefault();
+      const nd = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      if (pinchDist > 0) stateVP[id].dist = Math.max(0.35, Math.min(3.0, stateVP[id].dist * (pinchDist / nd)));
+      pinchDist = nd; renderAll();
+    }
+  }, { passive: false });
+  const dc = document.getElementById('draw-' + id);
+  let drawing = false, cur = null;
+  dc.addEventListener('pointerdown', e => { if (!stateVP[id].pen) return; const r = dc.getBoundingClientRect(); drawing = true; cur = { color: document.getElementById('color-'+id).value, size: +document.getElementById('size-'+id).value, pts: [[e.clientX-r.left, e.clientY-r.top]] }; stateVP[id].strokes.push(cur); });
+  dc.addEventListener('pointermove', e => { if (!drawing || !cur) return; const r = dc.getBoundingClientRect(); cur.pts.push([e.clientX-r.left, e.clientY-r.top]); redrawStrokes(id); });
+  dc.addEventListener('pointerup', () => { drawing = false; cur = null; });
+});
+function redrawStrokes(id) {
+  const dc = document.getElementById('draw-' + id), st = document.getElementById('stage-' + id);
+  if (dc.width !== st.clientWidth || dc.height !== st.clientHeight) { dc.width = st.clientWidth; dc.height = st.clientHeight; }
+  const ctx = dc.getContext('2d'); ctx.clearRect(0, 0, dc.width, dc.height);
+  stateVP[id].strokes.forEach(s => {
+    if (s.type === 'text') { ctx.font = 'bold 14px Arial'; ctx.fillStyle = s.color; ctx.fillText(s.text, s.x, s.y); return; }
+    ctx.strokeStyle = s.color; ctx.lineWidth = s.size; ctx.lineCap = 'round';
+    ctx.beginPath(); s.pts.forEach((p,i) => i ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1])); ctx.stroke();
+  });
+}
+function snapshotVP(id) {
+  const gl = document.getElementById('gl-' + id), dr = document.getElementById('draw-' + id);
+  const out = document.createElement('canvas'); out.width = gl.width; out.height = gl.height;
+  const ctx = out.getContext('2d'); ctx.drawImage(gl, 0, 0); ctx.drawImage(dr, 0, 0, gl.width, gl.height);
+  return out.toDataURL('image/png');
+}
+function baixarPNG(id) {
+  const a = document.createElement('a'); a.href = snapshotVP(id); a.download = `galpao-${id}.png`; a.click(); showToast('PNG baixado!');
+}
+function zoomVP(id, f) { stateVP[id].dist = Math.max(0.35, Math.min(3.0, stateVP[id].dist * f)); renderAll(); }
+function resetVP(id) { stateVP[id].dist = 1.0; stateVP[id].yaw = id==='tesoura'?0.08:-0.68; stateVP[id].pitch = id==='tesoura'?0.14:0.36; renderAll(); }
+function toggleMedidas() { mostrarMedidas = !mostrarMedidas; document.getElementById('btnMedidas-galpao').classList.toggle('active', mostrarMedidas); renderAll(); }
+function toggleTelha() { mostrarTelha = !mostrarTelha; document.getElementById('btnTelha-galpao').classList.toggle('active', mostrarTelha); renderAll(); }
+function togglePen(id) {
+  stateVP[id].pen = !stateVP[id].pen;
+  document.getElementById('btnPen-'+id).classList.toggle('active', stateVP[id].pen);
+  document.getElementById('stage-'+id).classList.toggle('pen-active', stateVP[id].pen);
+  document.getElementById('penbar-'+id).classList.toggle('show', stateVP[id].pen);
+}
+function undoPen(id) { stateVP[id].strokes.pop(); redrawStrokes(id); }
+function clearPen(id) { stateVP[id].strokes = []; localStorage.removeItem('pen_'+id); redrawStrokes(id); showToast('Marcações excluídas'); }
+function savePen(id) { localStorage.setItem('pen_'+id, JSON.stringify(stateVP[id].strokes)); showToast('Marcações salvas!'); }
+function addNota(id) { const t = prompt('Digite a medida ou anotação:'); if (!t) return; stateVP[id].strokes.push({ type: 'text', text: t, x: 30, y: 36, color: document.getElementById('color-'+id).value }); redrawStrokes(id); }
+function toggleFS(wrapId) { document.getElementById(wrapId).classList.toggle('fullscreen-vp'); setTimeout(renderAll, 80); }
+function snapshotSeguro(id) {
+  renderAll();
+  const gl = document.getElementById('gl-' + id);
+  const dr = document.getElementById('draw-' + id);
+  const st = document.getElementById('stage-' + id);
+  const w = (gl && gl.width) || (st && st.clientWidth) || 720;
+  const h = (gl && gl.height) || (st && st.clientHeight) || 360;
+  const out = document.createElement('canvas');
+  out.width = w;
+  out.height = h;
+  const ctx = out.getContext('2d');
+  ctx.fillStyle = '#070b14';
+  ctx.fillRect(0, 0, w, h);
+  if (gl && gl.width > 0 && gl.height > 0) ctx.drawImage(gl, 0, 0, w, h);
+  if (dr && dr.width > 0 && dr.height > 0) ctx.drawImage(dr, 0, 0, w, h);
+  return out.toDataURL('image/png');
+}
+function abrirPDFFabricacao() {
+  const d = lerDados();
+  renderAll();
+  document.getElementById('pdfTitulo').textContent = `${d.empNome} — Projeto de Fabricação`;
+  document.getElementById('pdfMeta').textContent = `Resp.: ${d.empResp} (${d.empFone}) | Cliente: ${d.cliNome} | ${d.largura}m x ${d.comprimento}m | Pé-dir.: ${d.peDireito}m | Peso: ${d.pesoTotal.toFixed(0)} kg`;
+  document.getElementById('pdfImgG').src = snapshotSeguro('galpao');
+  document.getElementById('pdfImgT').src = snapshotSeguro('tesoura');
+  document.getElementById('pdfImgS').src = snapshotSeguro('sapata');
+  document.getElementById('pdfCortes').innerHTML = document.getElementById('tbCortes').innerHTML;
+  document.getElementById('pdfMateriais').innerHTML = document.getElementById('tbMateriais').innerHTML;
+  document.getElementById('modalPDF').classList.add('open');
+}
+function fecharPDF() { document.getElementById('modalPDF').classList.remove('open'); }
+function imprimirPDF() {
+  const d = lerDados();
+  const imgG = document.getElementById('pdfImgG').src || snapshotSeguro('galpao');
+  const imgT = document.getElementById('pdfImgT').src || snapshotSeguro('tesoura');
+  const imgS = document.getElementById('pdfImgS').src || snapshotSeguro('sapata');
+  const cortesHtml = document.getElementById('pdfCortes').innerHTML || document.getElementById('tbCortes').innerHTML;
+  const matHtml = document.getElementById('pdfMateriais').innerHTML || document.getElementById('tbMateriais').innerHTML;
+  const titulo = document.getElementById('pdfTitulo').textContent || `${d.empNome} — Projeto de Fabricação`;
+  const meta = document.getElementById('pdfMeta').textContent || `Resp.: ${d.empResp} (${d.empFone}) | Cliente: ${d.cliNome}`;
+
+  const docPrint = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${titulo}</title>
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    body { font-family: Arial, sans-serif; margin: 0; padding: 8px; color: #111; background: #fff; }
+    h2 { margin: 0 0 4px; font-size: 18px; }
+    h4 { margin: 12px 0 6px; font-size: 13px; text-transform: uppercase; border-bottom: 1px solid #ccc; padding-bottom: 3px; }
+    .meta { font-size: 12px; color: #333; border-bottom: 2px solid #111; padding-bottom: 8px; margin-bottom: 10px; }
+    img { width: 100%; border: 1px solid #888; border-radius: 6px; background: #070b14; object-fit: contain; }
+    .hero { max-height: 300px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; }
+    .grid2 img { max-height: 220px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12px; }
+    th, td { border: 1px solid #bbb; padding: 5px 7px; text-align: left; }
+    th { background: #f1f5f9; }
+    .no-print { margin-bottom: 10px; }
+    @media print { .no-print { display: none; } }
+  </style></head><body>
+    <div class="no-print"><button onclick="window.print()" style="padding:8px 14px;font-weight:bold;cursor:pointer;">🖨️ Imprimir / Salvar PDF</button></div>
+    <h2>${titulo}</h2>
+    <div class="meta">${meta}</div>
+    <h4>1. Galpão Completo 3D</h4>
+    <img class="hero" src="${imgG}" alt="Galpão 3D">
+    <div class="grid2">
+      <div><h4>2. Tesoura 3D</h4><img src="${imgT}" alt="Tesoura 3D"></div>
+      <div><h4>3. Sapata + Pilar 3D</h4><img src="${imgS}" alt="Sapata 3D"></div>
+    </div>
+    <h4>Plano de Corte</h4>
+    <table><thead><tr><th>Peça</th><th>Medida</th><th>Qtd</th><th>Fabricação</th></tr></thead><tbody>${cortesHtml}</tbody></table>
+    <h4>Lista de Materiais</h4>
+    <table><thead><tr><th>Item</th><th>Especificação</th><th>Qtd</th><th>Unid.</th></tr></thead><tbody>${matHtml}</tbody></table>
+    <script>
+      window.addEventListener('load', function() {
+        setTimeout(function() { window.print(); }, 350);
+      });
+    <\/script>
+  </body></html>`;
+
+  const w = window.open('', '_blank');
+  if (w) {
+    w.document.open();
+    w.document.write(docPrint);
+    w.document.close();
+  } else {
+    baixarRelatorioHTML();
+    showToast('Bloqueador de pop-up ativo: relatório HTML baixado.');
+  }
+}
+function baixarRelatorioHTML() {
+  const box = document.querySelector('.modal-box').cloneNode(true);
+  box.querySelectorAll('.no-print').forEach(el => el.remove());
+  const styleBlock = `<style>
+    body{font-family:Arial,sans-serif;margin:16px;color:#111;background:#fff;}
+    h2{margin:0 0 4px;}
+    .modal-top{border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:12px;}
+    img{max-width:100%;height:auto;border:1px solid #999;border-radius:6px;background:#070b14;}
+    .modal-imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;}
+    table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;}
+    th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;}
+    th{background:#f1f5f9;}
+  </style>`;
+  const docHtml = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Relatório JR</title>' + styleBlock + '</head><body>' + box.outerHTML + '</body></html>';
+  const blob = new Blob([docHtml], { type: 'text/html' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'relatorio-fabricacao-jr.html'; a.click();
+}
+
+const CONFIG_KEY = 'galpao_pro_jr_config_v4';
+const PROJETOS_BACKUP_KEY = 'galpao_pro_jr_projetos_backup_v4';
+function salvarConfigLocal() {
+  try {
+    const campos = ['empNome','empResp','empFone','cliNome','obraLocal','largura','comprimento','peDireito','inclinacao','beiral','modoBeiral','tesouraPontaEsq','tesouraMeio','tesouraPontaDir','modoTesoura','tipoCobertura','folgaBanzoSup','vaoTesoura','espTerca','qtdTravasTesoura','padraoTruss','qtdLongarinas','pesoBarra','valorM2','etapaRange','obsObra'];
+    const cfg = {};
+    campos.forEach(id => { const el = document.getElementById(id); if (el) cfg[id] = el.value; });
+    const vpLocks = {};
+    ['galpao','tesoura','sapata'].forEach(id => { vpLocks[id] = { lock: stateVP[id].lock, stepDeg: stateVP[id].stepDeg, yawMin: stateVP[id].yawMin, yawMax: stateVP[id].yawMax, invertDir: stateVP[id].invertDir, yaw: stateVP[id].yaw, pitch: stateVP[id].pitch, dist: stateVP[id].dist }; });
+    localStorage.setItem(CONFIG_KEY, JSON.stringify({ cfg, vpLocks, mostrarMedidas, mostrarTelha }));
+  } catch(e) {}
+}
+function carregarConfigLocal() {
+  try {
+    const raw = localStorage.getItem(CONFIG_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data.cfg) {
+      Object.entries(data.cfg).forEach(([k,v]) => { const el = document.getElementById(k); if (el) el.value = v; });
+    }
+    if (typeof data.mostrarMedidas === 'boolean') mostrarMedidas = data.mostrarMedidas;
+    if (typeof data.mostrarTelha === 'boolean') mostrarTelha = data.mostrarTelha;
+    if (data.vpLocks) {
+      ['galpao','tesoura','sapata'].forEach(id => {
+        const s = data.vpLocks[id];
+        if (!s) return;
+        Object.assign(stateVP[id], s);
+        const sel = document.getElementById('lock-' + id);
+        if (sel && s.lock) sel.value = s.lock;
+        setLock(id, stateVP[id].lock);
+      });
+    }
+  } catch(e) {}
+}
+
+function salvarProjeto() {
+  const d = lerDados();
+  let list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  if (!list.length) {
+    const bk = JSON.parse(localStorage.getItem(PROJETOS_BACKUP_KEY) || '[]');
+    if (bk.length) { list = bk; localStorage.setItem(STORAGE_KEY, JSON.stringify(bk)); }
+  }
+  list.unshift({ id: Date.now(), data: new Date().toLocaleString('pt-BR'), dados: d });
+  const finalList = list.slice(0, 100);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(finalList));
+  localStorage.setItem(PROJETOS_BACKUP_KEY, JSON.stringify(finalList));
+  salvarConfigLocal();
+  renderProjetos(); showToast('Projeto salvo!');
+}
+function renderProjetos() {
+  const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  const el = document.getElementById('listaProjetos');
+  if (!list.length) { el.innerHTML = '<div style="color:var(--muted);font-size:0.8rem;">Nenhum projeto salvo ainda.</div>'; return; }
+  el.innerHTML = list.map(p => `<div class="saved-item" onclick="carregarP(${p.id})"><div><strong>${p.dados.cliNome}</strong><br><span style="font-size:0.72rem;color:var(--muted)">${p.dados.largura}x${p.dados.comprimento}m • ${p.data}</span></div><button class="btn-del" onclick="event.stopPropagation();excluirP(${p.id})">✕</button></div>`).join('');
+}
+function carregarP(id) {
+  const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]').find(x => x.id === id);
+  if (!p) return;
+  Object.entries(p.dados).forEach(([k,v]) => { const el = document.getElementById(k); if (el) el.value = v; });
+  atualizarTudo(); showToast('Projeto carregado!');
+}
+function resetarMedidasBase() {
+  const defaults = {
+    largura: '7', comprimento: '12', peDireito: '4.5', inclinacao: '18',
+    beiral: '0.5', modoBeiral: 'igual', vaoTesoura: '4', espTerca: '1.2',
+    qtdTravasTesoura: '7', padraoTruss: 'W', qtdLongarinas: '3',
+    tesouraPontaEsq: '0.2', tesouraMeio: '1.2', tesouraPontaDir: '0.2',
+    modoTesoura: 'custom', tipoCobertura: 'duas', folgaBanzoSup: '0.20',
+    pesoBarra: '38', valorM2: '140', etapaRange: '5', obsObra: ''
+  };
+  Object.entries(defaults).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.value = val;
+  });
+  ['galpao','tesoura','sapata'].forEach(id => { stateVP[id].strokes = []; redrawStrokes(id); });
+  atualizarTudo();
+  salvarConfigLocal();
+  showToast('Medidas resetadas para o padrão!');
+}
+function excluirP(id) {
+  if (!confirm('Excluir este projeto salvo?')) return;
+  const atual = JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]').filter(x=>x.id!==id);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(atual));
+  localStorage.setItem(PROJETOS_BACKUP_KEY, JSON.stringify(atual));
+  renderProjetos();
+  showToast('Projeto excluído!');
+}
+function excluirTodosProjetos() {
+  const atual = JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+  if (!atual.length) { showToast('Nenhum projeto para excluir'); return; }
+  if (!confirm('Excluir TODOS os projetos salvos?')) return;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+  localStorage.setItem(PROJETOS_BACKUP_KEY, JSON.stringify([]));
+  renderProjetos();
+  showToast('Todos os projetos salvos foram excluídos!');
+}
+function exportarJSON() {
+  const blob = new Blob([JSON.stringify({ projeto: lerDados(), salvos: JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]') }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'backup-galpao-jr.json'; a.click(); showToast('Backup baixado!');
+}
+document.querySelectorAll('input, select, textarea').forEach(el => {
+  ['input','change','keyup'].forEach(evt => el.addEventListener(evt, () => {
+    if (el.id === 'tipoCobertura') {
+      ['galpao','tesoura','sapata'].forEach(id => { stateVP[id].strokes = []; redrawStrokes(id); });
+    }
+    atualizarTudo();
+    salvarConfigLocal();
+  }));
+});
+const logoSalvo = localStorage.getItem(LOGO_KEY); if (logoSalvo) aplicarLogo(logoSalvo);
+['galpao','tesoura','sapata'].forEach(id => { try { const s = localStorage.getItem('pen_'+id); if (s) stateVP[id].strokes = JSON.parse(s); } catch(e){} });
+carregarConfigLocal();
+['galpao','tesoura','sapata'].forEach(syncAngleInputs);
+renderProjetos();
+atualizarTudo();
+window.addEventListener('resize', renderAll);
+</script>
+</body>
+</html>
