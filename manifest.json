@@ -1,0 +1,19 @@
+{
+  "name": "JR Serralheria & Manutenção Industrial",
+  "short_name": "JR Relatório",
+  "description": "Relatório histórico de máquinas - JR Serralheria & Manutenção Industrial",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1e272c",
+  "theme_color": "#c8232c",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icone.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
