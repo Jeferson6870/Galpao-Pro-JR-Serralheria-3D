@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jr-relatorio-v3';
+const CACHE_NAME = 'galpao-pro-3d';
 const ASSETS = [
   './',
   './index.html',
