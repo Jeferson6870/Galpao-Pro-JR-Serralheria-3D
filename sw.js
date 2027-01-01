@@ -1,4 +1,4 @@
-const CACHE_NAME = 'galpao-pro-3d';
+const CACHE_NAME = 'galpao-pro-4d';
 const ASSETS = [
   './',
   './index.html',
